@@ -1,0 +1,3 @@
+import { ButtonLink } from "@/components/ui/Button";
+export const metadata = { title: "Checkout success" };
+export default function SuccessPage() { return <section className="mx-auto max-w-3xl px-4 py-20 text-center"><div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-full bg-green-100 text-3xl">✓</div><h1 className="text-4xl font-black">Thank you for your order.</h1><p className="mt-4 text-pantry-muted">Your checkout was completed. Payment confirmation is finalized through Stripe’s webhook, so your order status will update once Stripe confirms it.</p><ButtonLink href="/shop" className="mt-8">Continue shopping</ButtonLink></section>; }

@@ -1,0 +1,8 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { Trash2 } from "lucide-react";
+import type { CartItem } from "@/types";
+import { formatPrice } from "@/lib/utils";
+import { useCartStore } from "@/lib/cartStore";
+export function CartItemRow({ item }: { item: CartItem }) { const update = useCartStore((s) => s.updateQuantity); const remove = useCartStore((s) => s.removeItem); return <div className="grid grid-cols-[86px_1fr] gap-4 rounded-pantry border border-orange-100 bg-white p-4 md:grid-cols-[100px_1fr_auto]"><Image src={item.image_url || "/products/placeholder.svg"} alt={item.name} width={120} height={120} className="h-24 w-24 rounded-2xl bg-pantry-soft object-cover" /><div><Link href={`/product/${item.slug}`} className="font-black hover:text-pantry-deep">{item.name}</Link><p className="mt-1 text-sm font-bold text-pantry-muted">{formatPrice(item.price)}</p><div className="mt-4 inline-flex items-center rounded-full border border-pantry-border"><button className="px-3 py-1 font-black" onClick={() => update(item.productId, item.quantity - 1)}>−</button><span className="w-8 text-center text-sm font-bold">{item.quantity}</span><button className="px-3 py-1 font-black" onClick={() => update(item.productId, item.quantity + 1)}>+</button></div></div><div className="flex items-start justify-between gap-6 md:block md:text-right"><p className="text-lg font-black">{formatPrice(item.price * item.quantity)}</p><button className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-red-600" onClick={() => remove(item.productId)}><Trash2 className="h-4 w-4" /> Remove</button></div></div>; }

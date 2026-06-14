@@ -1,0 +1,3 @@
+import { ContactForm } from "@/components/forms/ContactForm";
+export const metadata = { title: "Contact" };
+export default function ContactPage() { return <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8"><div><p className="font-black uppercase tracking-[.2em] text-pantry-orange">Contact</p><h1 className="mt-3 text-4xl font-black">Need help with a shelf, order, or product question?</h1><p className="mt-4 leading-7 text-pantry-muted">Send a note and the message will be stored in Supabase for your future support workflow.</p></div><ContactForm /></section>; }

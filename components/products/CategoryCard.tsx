@@ -1,0 +1,3 @@
+import Link from "next/link";
+const icons: Record<string, string> = { "Dog Food": "🥣", "Cat Food": "🐈", Treats: "🦴", Toys: "🎾", Accessories: "🧺" };
+export function CategoryCard({ title, href, caption }: { title: string; href: string; caption: string }) { return <Link href={href} className="biscuit group block border border-orange-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-shelf"><span className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-pantry-soft text-3xl group-hover:bg-orange-100">{icons[title] || "🐾"}</span><h3 className="text-xl font-black">{title}</h3><p className="mt-2 text-sm leading-6 text-pantry-muted">{caption}</p></Link>; }

@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #1F2937; background: #fff; }
+html { scroll-behavior: smooth; }
+body { font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+::selection { background: #fed7aa; color: #7c2d12; }
+.paw-bg { background-image: radial-gradient(circle at 12px 12px, rgba(249,115,22,.13) 2px, transparent 2.5px); background-size: 34px 34px; }
+.biscuit { border-radius: 28px 14px 28px 14px; }
+.focus-ring { @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-pantry-orange focus-visible:ring-offset-2; }
